@@ -459,6 +459,29 @@ grch38:
     expected_sha256: "bf1051d450556631da484edf5a1505bbd0afa33dfc1c246f741a8a741ab55539"
     computed_sha256: ""
 
+  ucsc_rmsk:
+    # UCSC RepeatMasker for hg38, for the Repeat_region column (MuSA 1.7+): only the Simple_repeat,
+    # Low_complexity and Satellite classes are kept (bin/repeat_regions.py build). UCSC serves it
+    # unversioned; version = the file's Last-Modified date.
+    dbname: "ucsc_rmsk"
+    version: "2022-10-19"
+    out: "rmsk.txt.gz"
+    url: "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/rmsk.txt.gz"
+    method: "curl"
+    expected_sha256: "db60e6aa7ac175f8f5465cd01b48b550e67e1fb0fd828608d8343481867bb276"
+    computed_sha256: ""
+
+  ucsc_simple_repeat:
+    # UCSC Tandem Repeats Finder (simpleRepeat) for hg38, reported as TRF in Repeat_region
+    # (MuSA 1.7+). Unversioned like rmsk; version = Last-Modified date.
+    dbname: "ucsc_simple_repeat"
+    version: "2022-10-19"
+    out: "simpleRepeat.txt.gz"
+    url: "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/simpleRepeat.txt.gz"
+    method: "curl"
+    expected_sha256: "cd8a0d52fcdd254333572e1fd05ce9dea6a5b20396df188d917baae1967c4d3b"
+    computed_sha256: ""
+
   pubtator3:
     # NCBI PubTator3 variant mentions, for the PubTator3_* columns (MuSA 1.5+). NCBI replaces this
     # file in place with no archive: a newer download is recorded as MISMATCH in the setup report and
